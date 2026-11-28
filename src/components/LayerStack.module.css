@@ -1,0 +1,23 @@
+.anchor { position: absolute; left: 50%; top: 50%; width: 0; height: 0; opacity: 0; --spread: 0; --tx: 0deg; --ty: 0deg; }
+.perspective { perspective: calc(1900 * var(--u)); }
+.iso { position: relative; transform-style: preserve-3d; transform: rotateX(calc(60deg + var(--tx))) rotateZ(calc(-36deg + var(--ty))); }
+.plate {
+  position: absolute; width: var(--plate); height: var(--plate); left: 0; top: 0; translate: -50% -50%;
+  --base-opacity: 1;
+  transform: translateZ(calc(var(--i) * var(--lens-step) * var(--spread)));
+  background: #08141baa; border: 1px solid #81def56b; border-radius: calc(14 * var(--u));
+  box-shadow: 0 8px 29px #01060d93; overflow: hidden; opacity: var(--base-opacity);
+  transition: opacity .3s var(--hover), border-color .3s var(--hover), box-shadow .3s var(--hover);
+}
+.plate > :is(img, svg) { width: 100%; height: 100%; object-fit: cover; }
+.plate[data-plate='0'] img { filter: brightness(1.53) saturate(1.14); }
+.plate[data-plate='1'] { --base-opacity: .68; }
+.plate[data-plate='1'] img { filter: grayscale(1) contrast(1.4) brightness(1.1); }
+.plate[data-muted='true'] { opacity: calc(var(--base-opacity) * .55); }
+.plate[data-active='true'] { border-color: var(--accent); box-shadow: 0 0 calc(43 * var(--u)) #81def5a3; opacity: 1; }
+.mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(20 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: var(--hud); box-shadow: 0 0 0 5px #81def55e, 0 0 24px 10px #81def5a0; opacity: 0; transition: opacity .3s var(--hover); }
+.plate[data-active='true'] .mark { opacity: 1; }
+@media (max-width: 1023px) {
+  .anchor { top: 53%; }
+  .perspective { perspective: calc(1400 * var(--u)); }
+}

@@ -1,0 +1,28 @@
+.stack { height: 100svh; position: relative; }
+.heading { position: absolute; top: max(calc(127 * var(--u)), calc(var(--header) + 30px)); left: var(--edge); }
+.heading h2 { font-size: calc(66 * var(--u)); margin-top: calc(12 * var(--u)); }
+.heading p { color: var(--accent); }
+.lead { position: absolute; top: max(calc(145 * var(--u)), calc(var(--header) + 38px)); right: var(--edge); max-width: calc(330 * var(--u)); color: var(--muted); }
+.cards { position: absolute; inset: auto var(--edge) calc(38 * var(--u)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: calc(14 * var(--u)); }
+.card { min-width: 0; padding: calc(22 * var(--u)); background: #101923f5; border: 1px solid var(--line); border-radius: var(--radius); outline: none; transition: color .3s var(--hover), background .3s var(--hover), border-color .3s var(--hover); }
+.card[data-active='true'] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.cardHead { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.card h3 { font-size: var(--card-title); letter-spacing: -.045em; color: var(--accent); }
+.card p { margin-top: calc(13 * var(--u)); font-size: .94em; line-height: 1.35; }
+.tags { margin-top: calc(12 * var(--u)); font-size: .65em; }
+.card[data-active='true'] :is(h3, :global(.mono)) { color: var(--accent-ink); }
+.arrow { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--hover); }
+.arrow > span { display: flex; justify-content: flex-end; min-height: 0; overflow: hidden; }
+.arrow svg { margin-top: calc(15 * var(--u)); width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.card[data-active='true'] .arrow { grid-template-rows: 1fr; }
+@media (max-width: 1023px) {
+  .heading { top: calc(var(--header) + 24px); }
+  .heading h2 { font-size: min(calc(43 * var(--u)), 9.55vw); }
+  .lead { top: calc(var(--header) + 49px + 90 * var(--u)); left: var(--edge); right: var(--edge); max-width: 42ch; font-size: .93em; }
+  .cards {
+    inset: auto 0 calc(17 * var(--u)); display: flex; gap: 10px; overflow-x: auto;
+    padding: 0 var(--edge) 5px; scroll-padding: 0 var(--edge); scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .card { flex: 0 0 max(205px, calc(270 * var(--u))); padding: max(15px, calc(20 * var(--u))); scroll-snap-align: start; }
+  .tags { display: none; }
+}

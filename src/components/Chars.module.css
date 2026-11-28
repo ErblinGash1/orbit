@@ -1,0 +1,2 @@
+.line { white-space: nowrap; }
+.line span { display: inline-block; white-space: pre; }

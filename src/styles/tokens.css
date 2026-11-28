@@ -1,0 +1,40 @@
+:root {
+  --bg: #060a11;
+  --surface: #101923;
+  --ink: #f1f4ef;
+  --muted: #a4b2bf;
+  --accent: #81def5;
+  --accent-ink: #04151d;
+  --signal: #ffbd73;
+  --line: #9bbed834;
+  --outline: #c6e6f55e;
+  --hud: #d8fdff;
+  --hud-glow: #63d8ff;
+  --cursor-fill: #ffffff20;
+  --cursor-edge: #ffffff85;
+  --sans: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --u: min(100vw / 1440, 100svh / 760);
+  --edge: calc(52 * var(--u));
+  --header: calc(76 * var(--u));
+  --display: calc(88 * var(--u));
+  --title: calc(76 * var(--u));
+  --body: clamp(14px, calc(18 * var(--u)), 23px);
+  --small: clamp(10px, calc(12 * var(--u)), 15px);
+  --card-title: clamp(18px, calc(25 * var(--u)), 30px);
+  --radius: calc(22 * var(--u));
+  --plate: calc(320 * var(--u));
+  --lens-step: calc(68 * var(--u));
+  --hover: cubic-bezier(.22, 1, .36, 1);
+}
+@media (max-width: 1023px) {
+  :root {
+    --u: min(100vw / 415, 100svh / 760, 1.19px);
+    --edge: max(16px, calc(22 * var(--u)));
+    --header: max(58px, calc(68 * var(--u)));
+    --display: clamp(32px, calc(49 * var(--u)), 58px);
+    --title: clamp(36px, calc(47 * var(--u)), 56px);
+    --plate: calc(235 * var(--u));
+    --lens-step: calc(54 * var(--u));
+  }
+}

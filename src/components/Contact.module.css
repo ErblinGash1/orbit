@@ -1,0 +1,10 @@
+.contact { padding: calc(105 * var(--u)) var(--edge) calc(114 * var(--u)); text-align: center; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 50% 90%, #102333 0%, var(--bg) 68%); }
+.contact h2 { margin-top: 14px; }
+.contact .lead { color: var(--muted); margin-block: 20px 26px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.footer { display: flex; justify-content: space-between; gap: 12px 30px; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 21px var(--edge); }
+.footer a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1023px) {
+  .contact { padding-block: max(55px, calc(75 * var(--u))); }
+  .footer { padding-block: 16px; }
+}

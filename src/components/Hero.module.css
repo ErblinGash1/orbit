@@ -1,0 +1,32 @@
+.hero { position: relative; height: 100svh; isolation: isolate; }
+.hero::before {
+  position: absolute; z-index: -1; inset: 0; pointer-events: none; content: '';
+  background: linear-gradient(0deg,#060a11f2,transparent 35%), linear-gradient(110deg,#060a11d1,transparent 66%);
+}
+.heading { position: absolute; top: max(calc(143 * var(--u)), calc(var(--header) + 38px)); left: var(--edge); }
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: calc(22 * var(--u)); color: var(--ink); }
+.eyebrow::before { content: ''; width: 23px; height: 1px; background: var(--accent); }
+.callout { position: absolute; top: max(calc(147 * var(--u)), calc(var(--header) + 40px)); right: var(--edge); display: flex; gap: 12px; align-items: center; }
+.callout figure { width: calc(282 * var(--u)); padding: calc(9 * var(--u)); background: #0a111bd9; border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(10px); }
+.callout img { width: 100%; height: calc(126 * var(--u)); object-fit: cover; border-radius: calc(15 * var(--u)); }
+.callout figcaption { padding: calc(12 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)); display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .88em; }
+.callout small { display: block; margin-top: 3px; font-size: .68em; }
+.callout a { padding-inline: max(8px, calc(12 * var(--u))); min-height: 36px; font-size: .86em; gap: 4px; }
+.callout a svg { width: 11px; height: 11px; }
+.pager { display: grid; gap: 5px; }
+.pager i { width: 4px; height: 6px; border-radius: 4px; background: var(--outline); }
+.pager i:first-child { height: 19px; background: var(--accent); }
+.lower { position: absolute; bottom: calc(44 * var(--u)); left: var(--edge); width: min(90%, calc(465 * var(--u))); display: grid; gap: calc(25 * var(--u)); }
+.lower p { max-width: 43ch; }
+.buttons { display: flex; gap: max(8px, calc(12 * var(--u))); }
+.scroll { position: absolute; right: var(--edge); bottom: calc(44 * var(--u)); display: flex; align-items: center; gap: 14px; }
+.scroll > :last-child { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; border: 1px solid var(--outline); color: var(--accent); }
+.scroll:hover > :last-child { background: var(--surface); }
+@media (max-width: 1023px) {
+  .heading { top: calc(var(--header) + min(12svh, 98px)); }
+  .hero h1 { font-size: clamp(29px, min(calc(50 * var(--u)), 10.1vw), 58px); }
+  .callout { display: none; }
+  .lower { width: auto; right: var(--edge); bottom: max(68px, calc(85 * var(--u))); gap: 16px; }
+  .scroll { bottom: 12px; }
+  .scroll > :last-child { width: 35px; height: 35px; }
+}

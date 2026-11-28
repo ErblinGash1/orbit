@@ -1,0 +1,46 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { background: var(--bg); color-scheme: dark; }
+body { color: var(--ink); font: 400 var(--body)/1.48 var(--sans); }
+h1, h2, h3 { font-weight: 500; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; font: inherit; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+:is(section[id], footer[id]) { scroll-margin-top: var(--header); }
+.mono { font: 400 var(--small)/1.45 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.display { font-size: var(--display); letter-spacing: -.065em; line-height: .98; }
+.display > span { display: block; }
+.display > span + span { color: var(--accent); }
+.section-title { font-size: var(--title); line-height: 1; letter-spacing: -.06em; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65em;
+  min-height: max(44px, calc(51 * var(--u))); padding: 0 max(14px, calc(22 * var(--u)));
+  border: 1px solid transparent; border-radius: 99px; white-space: nowrap;
+  background: var(--accent); color: var(--accent-ink); font-weight: 600;
+  transition: background .2s var(--hover), transform .2s var(--hover), border-color .2s var(--hover);
+}
+.button:hover { transform: translateY(-2px); background: #b2effb; }
+.button.outline { color: var(--ink); background: #060a115c; border-color: var(--outline); }
+.button.outline:hover { background: var(--surface); border-color: var(--accent); }
+.skip-link { position: fixed; z-index: 40; inset: 8px auto auto 8px; transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+[data-reveal] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

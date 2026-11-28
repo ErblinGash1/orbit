@@ -1,0 +1,27 @@
+.scene { height: 500svh; }
+.pin { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
+.stage { position: absolute; inset: 0; pointer-events: none; background: var(--bg); }
+.stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, #060a1180 100%); }
+.track { position: absolute; inset: 0 0 auto; }
+.wash { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
+.sky { position: absolute; inset: 0; }
+.skyArt {
+  width: 100%; height: 100%; opacity: 0;
+  background:
+    radial-gradient(circle at 7% 19%,#eaffff 0 1px,transparent 2px),
+    radial-gradient(circle at 16% 11%,#a6c5d0 0 .7px,transparent 1.7px),
+    radial-gradient(circle at 30% 13%,#acdfef 0 .65px,transparent 1.6px),
+    radial-gradient(circle at 37% 7%,#dde8f2 0 .85px,transparent 1.65px),
+    radial-gradient(circle at 48% 17%,#eaffff 0 .55px,transparent 1.45px),
+    radial-gradient(circle at 57% 8%,#acdfef 0 .6px,transparent 1.6px),
+    radial-gradient(circle at 69% 14%,#eaffff 0 .75px,transparent 1.75px),
+    radial-gradient(circle at 80% 10%,#a6c5d0 0 .65px,transparent 1.55px),
+    radial-gradient(circle at 92% 24%,#acdfef 0 .7px,transparent 1.7px),
+    radial-gradient(ellipse 123% 99% at 56% 126%,transparent 91%,#3b84ae33 97.4%,#8fdbffaf 98.7%,#35688d80 99.25%,#050811e8 101%,#050811 104%);
+}
+@media (max-width: 1023px) {
+  .skyArt { background-size: auto,auto,auto,auto,auto,auto,auto,auto,auto,145% 100%; background-position: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky { display: none; }
+}
